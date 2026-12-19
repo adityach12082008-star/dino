@@ -7,7 +7,7 @@ const running = function () {
 const SCREEN = {
   WIDTH: 1000,
   HEIGHT: 400,
-  FPS: 100,
+  FPS: 60,
   targetFPS: 60,
 };
 
@@ -29,16 +29,25 @@ const createDino = function (SCREEN, ground) {
   const height = 32;
   const width = 32;
   const position = { x: SCREEN.WIDTH * 0.2, y: ground.getAbovePoint(height) };
-  const velocity = { x: 0, y: -1 };
-  const jumpVelocity = { x: 0, y: 0 };
+
+  let isJumping = false;
+  const jumpVelocity = { x: 0, y: -500 };
+  const velocity = { x: 0, y: 0 };
 
   return {
     draw: function () {
       r.DrawRectangle(position.x, position.y, width, height, r.BLACK);
     },
     jump: function () {
-      position.x += velocity.x;
-      position.y += velocity.y;
+      if (!isJumping) {
+        velocity.y = jumpVelocity.y;
+        isJumping = true;
+      }
+    },
+    update: function (dt) {
+      if (isJumping) {
+        position.y += velocity.y * dt;
+      }
     },
   };
 };
@@ -55,9 +64,10 @@ const setup = function () {
 };
 
 const update = function (w) {
-  const { ground, dino } = w;
+  const { dino } = w;
+  if (r.IsKeyPressed(r.KEY_SPACE)) dino.jump();
 
-  dino.jump();
+  dino.update(r.GetFrameTime());
 };
 
 const draw = function (w) {
