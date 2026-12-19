@@ -6,20 +6,21 @@ const running = function () {
   return !r.WindowShouldClose();
 };
 
-const SCREEN = {
-  WIDTH: 1000,
-  HEIGHT: 400,
-  FPS: 60,
-  targetFPS: 60,
-};
-
 const setup = function () {
+  const SCREEN = {
+    WIDTH: 1000,
+    HEIGHT: 400,
+    FPS: 120,
+    GAME_FPS: 60,
+  };
+
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, "DINO");
   r.SetTargetFPS(SCREEN.FPS);
 
+  const gravity = 0.6 * SCREEN.GAME_FPS ** 2;
   const ground = createGround(SCREEN);
-  const dino = createDino(SCREEN, ground);
+  const dino = createDino(SCREEN, ground, gravity);
 
   return { ground, dino };
 };
