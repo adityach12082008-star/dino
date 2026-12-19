@@ -29,10 +29,16 @@ const createDino = function (SCREEN, ground) {
   const height = 32;
   const width = 32;
   const position = { x: SCREEN.WIDTH * 0.2, y: ground.getAbovePoint(height) };
+  const velocity = { x: 0, y: -1 };
+  const jumpVelocity = { x: 0, y: 0 };
 
   return {
     draw: function () {
       r.DrawRectangle(position.x, position.y, width, height, r.BLACK);
+    },
+    jump: function () {
+      position.x += velocity.x;
+      position.y += velocity.y;
     },
   };
 };
@@ -48,7 +54,11 @@ const setup = function () {
   return { ground, dino };
 };
 
-const update = function (w) {};
+const update = function (w) {
+  const { ground, dino } = w;
+
+  dino.jump();
+};
 
 const draw = function (w) {
   const { ground, dino } = w;
