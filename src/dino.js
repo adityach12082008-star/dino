@@ -7,6 +7,7 @@ const isGrounded = function (position, minimumHeight) {
 const createDino = function (SCREEN, ground, gravity) {
   const height = 32;
   const width = 32;
+
   const jumpVelocity = { x: 0, y: -12 * SCREEN.GAME_FPS };
   const velocity = { x: 0, y: 0 };
 
