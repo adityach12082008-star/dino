@@ -22,6 +22,7 @@ const createDino = function (SCREEN, ground, gravity) {
       if (!isJumping) {
         velocity.x = jumpVelocity.x;
         velocity.y = jumpVelocity.y;
+
         isJumping = true;
       }
     },
@@ -30,7 +31,9 @@ const createDino = function (SCREEN, ground, gravity) {
       if (isJumping) {
         position.x += velocity.x * dt;
         position.y += velocity.y * dt;
-        velocity.y += gravity * dt;
+
+        velocity.x += gravity.x * dt;
+        velocity.y += gravity.y * dt;
       }
 
       const initialPosition = ground.getAbovePoint(height);

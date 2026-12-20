@@ -18,7 +18,7 @@ const setup = function () {
   r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, "DINO");
   r.SetTargetFPS(SCREEN.FPS);
 
-  const gravity = 0.6 * SCREEN.GAME_FPS ** 2;
+  const gravity = { x: 0, y: 0.6 * SCREEN.GAME_FPS ** 2 };
   const ground = createGround(SCREEN);
   const dino = createDino(SCREEN, ground, gravity);
 
