@@ -7,15 +7,16 @@ const isGrounded = function (position, minimumHeight) {
 const createDino = function (SCREEN, ground, gravity) {
   const height = 32;
   const width = 32;
-  const position = { x: SCREEN.WIDTH * 0.2, y: ground.getAbovePoint(height) };
-
-  let isJumping = false;
   const jumpVelocity = { x: 0, y: -12 * SCREEN.GAME_FPS };
   const velocity = { x: 0, y: 0 };
 
+  let x = SCREEN.WIDTH * 0.2;
+  let y = ground.getAbovePoint(height);
+  let isJumping = false;
+
   return {
     draw: function () {
-      r.DrawRectangle(position.x, position.y, width, height, r.BLACK);
+      r.DrawRectangle(x, y, width, height, r.BLACK);
     },
 
     jump: function () {
@@ -29,8 +30,8 @@ const createDino = function (SCREEN, ground, gravity) {
 
     update: function (dt) {
       if (isJumping) {
-        position.x += velocity.x * dt;
-        position.y += velocity.y * dt;
+        x += velocity.x * dt;
+        y += velocity.y * dt;
 
         velocity.x += gravity.x * dt;
         velocity.y += gravity.y * dt;
@@ -38,9 +39,9 @@ const createDino = function (SCREEN, ground, gravity) {
 
       const initialPosition = ground.getAbovePoint(height);
 
-      if (isGrounded(position.y, initialPosition)) {
+      if (isGrounded(y, initialPosition)) {
         velocity.y = 0;
-        position.y = initialPosition;
+        y = initialPosition;
         isJumping = false;
       }
     },
