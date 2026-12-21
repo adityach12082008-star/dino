@@ -1,7 +1,5 @@
 const r = require("raylib");
-const { createDino } = require("./dino.js");
-const { createGround } = require("./ground.js");
-const { createObstacles } = require("./obstacles.js");
+const { createGame } = require("./game");
 
 const running = function () {
   return !r.WindowShouldClose();
@@ -19,31 +17,28 @@ const setup = function () {
   r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, "DINO");
   r.SetTargetFPS(SCREEN.FPS);
 
-  const gravity = { x: 0, y: 0.6 * SCREEN.GAME_FPS ** 2 };
-  const ground = createGround(SCREEN);
-  const dino = createDino(SCREEN, ground, gravity);
-  const obstacles = createObstacles(ground, SCREEN, gravity);
+  const game = createGame(SCREEN);
 
-  return { ground, dino, obstacles };
+  return { game };
 };
 
 const update = function (w) {
-  const { dino, obstacles } = w;
-  if (r.IsKeyPressed(r.KEY_SPACE)) dino.jump();
+  const { game } = w;
 
-  dino.update(r.GetFrameTime());
-  obstacles.update();
+  if (game.isGameOver()) {
+    return;
+  }
+
+  game.update();
 };
 
 const draw = function (w) {
-  const { ground, dino, obstacles } = w;
+  const { game } = w;
 
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
-  ground.draw();
-  dino.draw();
-  obstacles.draw();
+  game.draw();
 
   r.EndDrawing();
 };

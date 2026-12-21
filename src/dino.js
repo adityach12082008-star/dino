@@ -42,6 +42,10 @@ const createDino = function (SCREEN, ground, gravity) {
         isJumping = false;
       }
     },
+
+    getProperties: function () {
+      return { x, y, width, height };
+    },
   };
 };
 

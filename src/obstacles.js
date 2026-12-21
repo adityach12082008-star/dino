@@ -17,6 +17,10 @@ const createObstacles = function (ground, SCREEN) {
       }
     },
 
+    getObstacles: function () {
+      return obstacles;
+    },
+
     update: function () {
       for (const obstacle of obstacles) {
         obstacle.update();
