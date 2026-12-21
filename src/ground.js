@@ -8,8 +8,13 @@ const createGround = function (SCREEN) {
     draw: function () {
       r.DrawRectangle(x, y, SCREEN.WIDTH, 1, r.BLACK);
     },
+
     getAbovePoint: function (height) {
       return y - height;
+    },
+
+    isOnGround: function (dinoY, height) {
+      return dinoY >= y - height;
     },
   };
 };

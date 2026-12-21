@@ -1,9 +1,5 @@
 const r = require("raylib");
 
-const isGrounded = function (position, minimumHeight) {
-  return position >= minimumHeight;
-};
-
 const createDino = function (SCREEN, ground, gravity) {
   const height = 32;
   const width = 32;
@@ -40,7 +36,7 @@ const createDino = function (SCREEN, ground, gravity) {
 
       const initialPosition = ground.getAbovePoint(height);
 
-      if (isGrounded(y, initialPosition)) {
+      if (ground.isOnGround(y, height)) {
         velocity.y = 0;
         y = initialPosition;
         isJumping = false;

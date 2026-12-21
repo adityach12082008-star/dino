@@ -2,8 +2,13 @@ const r = require("raylib");
 
 const createObstacles = function (ground, SCREEN) {
   const obstacles = [];
+  obstacles.push(createObstacle(ground, SCREEN.WIDTH));
 
-  obstacles.push(createObstacle(ground, SCREEN));
+  const canSpawnNext = function () {
+    const { x, width, gap } = obstacles.at(-1).getProperties();
+
+    return x + width < SCREEN.WIDTH - gap;
+  };
 
   return {
     draw: function () {
@@ -16,21 +21,26 @@ const createObstacles = function (ground, SCREEN) {
       for (const obstacle of obstacles) {
         obstacle.update();
       }
-      if (obstacles.at(-1).getX() < SCREEN.WIDTH - obstacles.at(-1).getGap()) {
-        obstacles.push(createObstacle(ground, SCREEN));
+
+      if (canSpawnNext()) {
+        obstacles.push(createObstacle(ground, SCREEN.WIDTH));
+      }
+
+      if (obstacles[0].hasLeftScreen()) {
+        obstacles.shift();
       }
     },
   };
 };
 
-const createObstacle = function (ground, SCREEN, gravity) {
+const createObstacle = function (ground, SCREEN_WIDTH) {
   const width = r.GetRandomValue(10, 50);
   const height = r.GetRandomValue(30, 40);
 
   const velocity = { x: -2, y: 0 };
-  const gap = r.GetRandomValue(100, 150);
+  const gap = r.GetRandomValue(100, 225);
 
-  let x = SCREEN.WIDTH + gap;
+  let x = SCREEN_WIDTH + gap;
   let y = ground.getAbovePoint(height);
 
   return {
@@ -47,12 +57,8 @@ const createObstacle = function (ground, SCREEN, gravity) {
       return x + width < 0;
     },
 
-    getX: function () {
-      return x;
-    },
-
-    getGap: function () {
-      return gap;
+    getProperties: function () {
+      return { x, y, width, height, gap };
     },
   };
 };
