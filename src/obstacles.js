@@ -1,8 +1,8 @@
 const r = require("raylib");
 
-const createObstacles = function (ground, SCREEN) {
+const createObstacles = function (SCREEN, ground, GAME_FPS) {
   const obstacles = [];
-  obstacles.push(createObstacle(ground, SCREEN.WIDTH));
+  obstacles.push(createObstacle(ground, SCREEN.WIDTH, GAME_FPS));
 
   const canSpawnNext = function () {
     const { x, width, gap } = obstacles.at(-1).getProperties();
@@ -12,36 +12,32 @@ const createObstacles = function (ground, SCREEN) {
 
   return {
     draw: function () {
-      for (const obstacle of obstacles) {
-        obstacle.draw();
-      }
+      obstacles.forEach((obstacle) => obstacle.draw());
     },
 
-    getObstacles: function () {
-      return obstacles;
-    },
-
-    update: function () {
-      for (const obstacle of obstacles) {
-        obstacle.update();
-      }
+    update: function (dt, gravity) {
+      obstacles.forEach((obstacle) => obstacle.update(dt, gravity));
 
       if (canSpawnNext()) {
-        obstacles.push(createObstacle(ground, SCREEN.WIDTH));
+        obstacles.push(createObstacle(ground, SCREEN.WIDTH, GAME_FPS));
       }
 
       if (obstacles[0].hasLeftScreen()) {
         obstacles.shift();
       }
     },
+
+    getObstacles: function () {
+      return obstacles;
+    },
   };
 };
 
-const createObstacle = function (ground, SCREEN_WIDTH) {
+const createObstacle = function (ground, SCREEN_WIDTH, GAME_FPS) {
   const width = r.GetRandomValue(10, 50);
   const height = r.GetRandomValue(30, 40);
 
-  const velocity = { x: -2, y: 0 };
+  const velocity = { x: -6 * GAME_FPS, y: 0 };
   const gap = r.GetRandomValue(100, 225);
 
   let x = SCREEN_WIDTH + gap;
@@ -52,9 +48,11 @@ const createObstacle = function (ground, SCREEN_WIDTH) {
       r.DrawRectangle(x, y, width, height, r.RED);
     },
 
-    update: function () {
-      x += velocity.x;
-      y += velocity.y;
+    update: function (dt, gravity) {
+      x += velocity.x * dt;
+      y += velocity.y * dt;
+
+      velocity.x -= gravity.x * dt;
     },
 
     hasLeftScreen: function () {
