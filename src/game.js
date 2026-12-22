@@ -4,11 +4,12 @@ const { createGround } = require("./ground.js");
 const { createObstacles } = require("./obstacles.js");
 
 const createGame = function (SCREEN) {
-  const gravity = { x: 0, y: 0.6 * SCREEN.GAME_FPS ** 2 };
+  const GAME_FPS = 60;
+  const gravity = { x: 0, y: 0.6 * GAME_FPS ** 2 };
 
   const ground = createGround(SCREEN);
-  const dino = createDino(SCREEN, ground, gravity);
-  const obstacles = createObstacles(ground, SCREEN, gravity);
+  const dino = createDino(SCREEN, ground, GAME_FPS);
+  const obstacles = createObstacles(SCREEN, ground, GAME_FPS);
 
   let hasCollided = false;
 
@@ -20,18 +21,21 @@ const createGame = function (SCREEN) {
     },
 
     update: function () {
-      if (r.IsKeyPressed(r.KEY_SPACE)) dino.jump();
+      const dt = r.GetFrameTime();
 
-      dino.update(r.GetFrameTime());
-      obstacles.update();
+      if (r.IsKeyPressed(r.KEY_SPACE)) {
+        dino.initaliseJump();
+      }
+
+      dino.update(dt, gravity);
+      obstacles.update(dt, gravity);
 
       hasCollided = obstacles
         .getObstacles()
         .some((obstacle) => r.CheckCollisionRecs(dino.getProperties(), obstacle.getProperties()));
-      console.log(hasCollided);
     },
 
-    isGameOver: function () {
+    isOver: function () {
       return hasCollided;
     },
   };
