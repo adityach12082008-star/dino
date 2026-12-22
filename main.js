@@ -1,4 +1,4 @@
-const sketch = require("./src/sketch");
+const sketch = require("./src/app");
 
 const loop = function (world) {
   while (sketch.running()) {
